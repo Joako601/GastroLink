@@ -1,10 +1,6 @@
 package mx.edu.tecdesoftware.GastroLink.persistence.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -14,7 +10,6 @@ import lombok.NoArgsConstructor;
 @Table(name = "platillos")
 public class Platillo {
 
-    // Primary Key autoincremental
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

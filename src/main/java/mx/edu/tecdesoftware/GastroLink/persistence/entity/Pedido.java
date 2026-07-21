@@ -17,10 +17,15 @@ public class Pedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @Column(name = "fecha_hora")
     private LocalDateTime fecha;
 
     private double total;
 
+    @ManyToOne
+    @JoinColumn(name = "id_mesa")
+    private Mesa mesa;
+
+    // Un pedido puede tener muchos detalles
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL)
-    private List<DetallePedido> detalles;
-}
+    private List<DetallePedido> detalles;}
