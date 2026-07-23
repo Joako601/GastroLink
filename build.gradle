@@ -23,20 +23,18 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 
 	// === BASE DE DATOS ===
-	// Driver para conectar el proyecto con PostgreSQL
 	runtimeOnly 'org.postgresql:postgresql'
 
-	// === HERRAMIENTAS DE UTILIDAD ===
-	// MapStruct: Convierte automáticamente entre Entidades y DTOs
-	implementation 'org.mapstruct:mapstruct:1.6.3'
-	annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
-
-	// Lombok: Elimina el código repetitivo generando getters, setters y constructores automáticamente
+	// === LOMBOK ===
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
 
+	// === MAPSTRUCT ===
+	implementation 'org.mapstruct:mapstruct:1.6.3'
+	annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+	annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+
 	// === DOCUMENTACIÓN ===
-	// Swagger/OpenAPI: Genera la interfaz visual para probar los endpoints de la API
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.2'
 
 	// === TESTING ===
