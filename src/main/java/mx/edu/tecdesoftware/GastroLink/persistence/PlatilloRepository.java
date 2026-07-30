@@ -49,6 +49,14 @@ public class PlatilloRepository implements DishRepository {
                 .stream().map(dishMapper::toDish).toList();
     }
 
+    // SELECT EXISTS(SELECT 1 FROM platillos WHERE nombre ILIKE ? [AND id <> ?])
+    public boolean existsByName(String name, Integer excludeDishId) {
+        if (excludeDishId == null) {
+            return platilloCrudRepository.existsByNombreIgnoreCase(name);
+        }
+        return platilloCrudRepository.existsByNombreIgnoreCaseAndIdNot(name, excludeDishId);
+    }
+
     // Guardar (insertar o actualizar) un platillo
     public Dish save(Dish dish) {
         Platillo platillo = dishMapper.toPlatillo(dish);

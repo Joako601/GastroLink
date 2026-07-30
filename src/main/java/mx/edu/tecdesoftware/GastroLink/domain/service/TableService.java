@@ -3,7 +3,9 @@ package mx.edu.tecdesoftware.GastroLink.domain.service;
 import mx.edu.tecdesoftware.GastroLink.domain.Table;
 import mx.edu.tecdesoftware.GastroLink.domain.repository.TableRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -39,6 +41,21 @@ public class TableService {
     }
 
     public Table save(Table table) {
+        if (table.getCapacity() == null || table.getCapacity() <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Table capacity must be greater than zero");
+        }
+        if (table.getNumber() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Table number is required");
+        }
+
+        Optional<Table> existing = tableRepository.getByNumber(table.getNumber());
+        boolean numberTakenByAnother = existing.isPresent()
+                && !existing.get().getTableId().equals(table.getTableId());
+        if (numberTakenByAnother) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "A table with number " + table.getNumber() + " already exists");
+        }
+
         return tableRepository.save(table);
     }
 

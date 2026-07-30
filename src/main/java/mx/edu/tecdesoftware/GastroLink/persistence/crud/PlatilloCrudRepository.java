@@ -15,4 +15,10 @@ public interface PlatilloCrudRepository extends CrudRepository<Platillo, Integer
 
     // SELECT * FROM platillos WHERE precio <= ? AND estado = true
     List<Platillo> findByPrecioLessThanEqualAndEstadoTrue(double precio);
+
+    // SELECT EXISTS(SELECT 1 FROM platillos WHERE nombre ILIKE ? AND id <> ?)
+    boolean existsByNombreIgnoreCaseAndIdNot(String nombre, Integer id);
+
+    // SELECT EXISTS(SELECT 1 FROM platillos WHERE nombre ILIKE ?)
+    boolean existsByNombreIgnoreCase(String nombre);
 }

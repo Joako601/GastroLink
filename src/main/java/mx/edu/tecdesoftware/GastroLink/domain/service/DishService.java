@@ -3,7 +3,9 @@ package mx.edu.tecdesoftware.GastroLink.domain.service;
 import mx.edu.tecdesoftware.GastroLink.domain.Dish;
 import mx.edu.tecdesoftware.GastroLink.domain.repository.DishRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -35,6 +37,16 @@ public class DishService {
     }
 
     public Dish save(Dish dish) {
+        if (dish.getName() == null || dish.getName().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Dish name is required");
+        }
+        if (dish.getPrice() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Dish price cannot be negative");
+        }
+        if (dishRepository.existsByName(dish.getName().trim(), dish.getDishId())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "A dish named '" + dish.getName() + "' already exists");
+        }
         return dishRepository.save(dish);
     }
 

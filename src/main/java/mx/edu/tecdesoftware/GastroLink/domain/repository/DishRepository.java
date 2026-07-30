@@ -11,6 +11,7 @@ public interface DishRepository {
     List<Dish> getAvailable();
     List<Dish> searchByName(String name);
     List<Dish> getAvailableUpToPrice(double price);
+    boolean existsByName(String name, Integer excludeDishId);
     Dish save(Dish dish);
     void delete(int dishId);
 }
