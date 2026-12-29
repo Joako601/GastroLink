@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
+  <title id="t">GastroLink: pedidos y mesas de restaurante, por API REST</title>
+  <desc id="d">A la izquierda, el nombre y la frase. A la derecha, una mesa vista desde arriba con cuatro sillas, unida por una línea a la comanda de su pedido.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif; }
+  </style>
+  <rect width="1200" height="300" rx="24" fill="#111111"/>
+
+  <text x="64" y="130" font-size="82" font-weight="700" letter-spacing="-2" fill="#F5F5F7">GastroLink</text>
+  <text x="68" y="194" font-size="38" fill="#A1A1A6">Pedidos y mesas de restaurante,</text>
+  <text x="68" y="242" font-size="38" fill="#A1A1A6">por API REST</text>
+
+  <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Unión de la mesa con su pedido -->
+    <path stroke="#8E8E93" d="M902 150H1016"/>
+    <!-- Sillas -->
+    <path stroke="#8E8E93" d="M778 104L802 80M894 80L918 104M778 196L802 220M894 220L918 196"/>
+    <!-- Mesa -->
+    <circle cx="848" cy="150" r="54" stroke="#F5F5F7"/>
+    <!-- Comanda -->
+    <path stroke="#F5F5F7" d="M1016 56H1136V240L1116 224L1096 240L1076 224L1056 240L1036 224L1016 240Z"/>
+    <path stroke="#8E8E93" d="M1044 96H1108M1044 128H1108"/>
+    <path stroke="#FF453A" d="M1076 176H1108"/>
+  </g>
+  <circle cx="848" cy="150" r="16" fill="#FF453A"/>
+</svg>
