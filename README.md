@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="GastroLink: pedidos y mesas de restaurante, por API REST. Una mesa vista desde arriba, unida por una línea a la comanda de su pedido." width="100%">
+  <img src="docs/assets/banner.svg" alt="GastroLink: pedidos y mesas de restaurante, por API REST. Un plato de pasta sobre un mantel a cuadros y, debajo, la comanda del pedido." width="100%">
 </p>
 
 # GastroLink

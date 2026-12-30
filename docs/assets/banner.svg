@@ -1,26 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
   <title id="t">GastroLink: pedidos y mesas de restaurante, por API REST</title>
-  <desc id="d">A la izquierda, el nombre y la frase. A la derecha, una mesa vista desde arriba con cuatro sillas, unida por una línea a la comanda de su pedido.</desc>
+  <desc id="d">Una mesa vista desde arriba: un plato de pasta a medio comer y, debajo, la comanda del pedido.</desc>
+  <defs>
+    <clipPath id="marco"><rect width="1200" height="300" rx="24"/></clipPath>
+    <clipPath id="campo"><path d="M742 0H1200V300H664Z"/></clipPath>
+    <pattern id="trama" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="4.5" cy="4.5" r="2.5" fill="#8E2A1A"/></pattern>
+  </defs>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif; }
+    .comanda { animation: asoma 5s ease-in-out infinite; }
+    @keyframes asoma { 0%, 45%, 100% { transform: translateX(0) } 65%, 80% { transform: translateX(-30px) } }
+    @media (prefers-reduced-motion: reduce) { .comanda { animation: none } }
   </style>
-  <rect width="1200" height="300" rx="24" fill="#111111"/>
 
-  <text x="64" y="130" font-size="82" font-weight="700" letter-spacing="-2" fill="#F5F5F7">GastroLink</text>
-  <text x="68" y="194" font-size="38" fill="#A1A1A6">Pedidos y mesas de restaurante,</text>
-  <text x="68" y="242" font-size="38" fill="#A1A1A6">por API REST</text>
+  <g clip-path="url(#marco)">
+    <rect width="1200" height="300" fill="#111111"/>
+    <path d="M742 0H1200V300H664Z" fill="#E4573D"/>
+    <g clip-path="url(#campo)">
+      <!-- Mantel -->
+      <g fill="#C8452F" opacity=".55"><path d="M640 0h60v300h-60zM760 0h60v300h-60zM880 0h60v300h-60zM1000 0h60v300h-60zM1120 0h60v300h-60z"/><path d="M640 30h560v60H640zM640 150h560v60H640zM640 270h560v60H640z"/></g>
 
-  <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Unión de la mesa con su pedido -->
-    <path stroke="#8E8E93" d="M902 150H1016"/>
-    <!-- Sillas -->
-    <path stroke="#8E8E93" d="M778 104L802 80M894 80L918 104M778 196L802 220M894 220L918 196"/>
-    <!-- Mesa -->
-    <circle cx="848" cy="150" r="54" stroke="#F5F5F7"/>
-    <!-- Comanda -->
-    <path stroke="#F5F5F7" d="M1016 56H1136V240L1116 224L1096 240L1076 224L1056 240L1036 224L1016 240Z"/>
-    <path stroke="#8E8E93" d="M1044 96H1108M1044 128H1108"/>
-    <path stroke="#FF453A" d="M1076 176H1108"/>
+      <!-- Sombras en trama de puntos -->
+      <g fill="url(#trama)"><circle cx="944" cy="178" r="126"/><circle cx="1150" cy="70" r="46"/><path d="M1024 104L1140 128L1108 292L992 268Z"/></g>
+
+      <!-- Comanda: asoma por debajo del plato -->
+      <g transform="rotate(11 1050 180)"><g class="comanda">
+        <path fill="#FBF3E4" d="M985 84H1122V262L1108 252L1094 262L1080 252L1066 262L1052 252L1038 262L1024 252L1010 262L996 252L985 260Z"/>
+        <path fill="#E6D8BE" d="M985 84H1050V256L1038 262L1024 252L1010 262L996 252L985 260Z"/>
+        <g fill="#5B2A1E"><rect x="1058" y="108" width="50" height="7" rx="2"/><rect x="1058" y="130" width="34" height="5" rx="2" opacity=".6"/><rect x="1058" y="146" width="42" height="5" rx="2" opacity=".6"/><rect x="1058" y="162" width="28" height="5" rx="2" opacity=".6"/></g>
+        <path stroke="#5B2A1E" stroke-width="2" stroke-dasharray="4 4" d="M1050 182H1110"/>
+        <rect x="1070" y="194" width="40" height="11" rx="2" fill="#E4573D"/>
+        <path fill="none" stroke="#2F5D9B" stroke-width="3" stroke-linecap="round" d="M1056 226C1064 214 1070 236 1078 222C1084 214 1090 232 1104 218"/>
+      </g></g>
+
+      <!-- Plato a medio comer -->
+      <circle cx="922" cy="150" r="124" fill="#D9CBB2"/>
+      <circle cx="920" cy="147" r="122" fill="#FBF3E4"/>
+      <circle cx="920" cy="148" r="90" fill="#EADDC5"/>
+      <path fill="#FBF3E4" d="M836 180A90 90 0 0 0 998 192A98 98 0 0 1 836 180Z"/>
+      <path fill="#C23A25" d="M852 128C842 96 880 68 916 72C960 64 996 98 990 138C1000 172 972 196 948 206C920 222 886 206 872 190C846 182 842 152 852 128Z"/>
+      <path fill="#C23A25" d="M838 208q9-5 12 3q-3 9-11 6q-5-4-1-9zM976 214q6-3 8 3q-3 6-8 3z"/>
+      <g fill="none" stroke-width="6.5" stroke-linecap="round">
+        <path stroke="#D99A36" d="M857 182Q846 163 848 152Q850 141 855 131Q861 122 867 113Q874 103 885 98Q896 92 908 93Q921 93 933 95Q944 98 956 102Q968 106 975 115Q982 125 983 135Q985 146 985 157Q985 167 982 178"/>
+        <path stroke="#F0C05A" d="M855 162Q856 142 862 134Q868 125 875 118Q881 110 890 104Q899 98 911 99Q922 99 933 103Q943 106 953 110Q963 114 970 122Q977 130 977 140Q978 150 976 159Q974 168 971 178Q968 187 959 193"/>
+        <path stroke="#D99A36" d="M875 183Q870 167 869 160Q867 152 867 144Q866 136 871 128Q876 121 884 118Q893 114 901 111Q909 108 918 106Q928 104 936 108Q945 112 950 118Q956 124 962 130Q968 136 971 144Q974 152 970 160"/>
+        <path stroke="#F0C05A" d="M876 165Q877 150 877 143Q877 136 882 129Q886 122 895 119Q903 117 911 116Q920 116 929 116Q938 115 945 120Q953 125 955 132Q958 140 959 147Q961 154 961 162Q961 169 955 175Q949 181 940 183"/>
+        <path stroke="#D99A36" d="M896 174Q888 166 883 160Q879 155 881 149Q883 142 888 138Q893 134 897 129Q901 124 908 121Q915 118 922 120Q929 123 934 126Q939 130 945 134Q951 137 954 143Q957 149 953 155Q950 161 947 166"/>
+        <path stroke="#F0C05A" d="M894 156Q890 147 892 142Q893 137 899 135Q904 133 909 132Q914 130 919 128Q925 126 930 129Q935 131 937 136Q939 141 942 144Q944 148 946 153Q948 158 944 162Q941 166 936 168Q931 170 927 173"/>
+        <path stroke="#D99A36" d="M909 166Q900 163 899 159Q899 155 901 152Q903 148 903 145Q903 141 906 138Q909 135 913 136Q918 137 921 138Q925 139 930 140Q934 140 936 144Q938 147 936 151Q934 154 933 158Q933 161 931 165"/>
+      </g>
+      <path fill="#A32C1B" d="M892 122C900 108 924 104 938 116C952 126 946 148 930 152C912 160 884 144 892 122Z"/>
+      <path fill="#D4513A" d="M898 122C904 112 920 110 930 116C920 118 908 124 902 134C898 130 896 126 898 122Z"/>
+      <!-- Albahaca -->
+      <path fill="#3F7A3A" d="M926 112C934 86 962 84 976 92C970 112 948 124 926 112Z"/><path fill="#5E9C4C" d="M926 112C934 90 958 84 976 92C958 94 942 100 926 112Z"/>
+      <path fill="#356A32" d="M922 114C904 106 900 88 906 76C922 80 932 96 922 114Z"/>
+      <!-- Tenedor con pasta enrollada -->
+      <g transform="rotate(-38 850 214)">
+        <path fill="#8E8A86" d="M758 210H838C846 210 850 202 858 202H902a2.5 2.5 0 0 1 0 5H868v3H902a2.5 2.5 0 0 1 0 5H868v3H902a2.5 2.5 0 0 1 0 5H858C850 223 846 218 838 218H758Z"/>
+        <path fill="#DAD6D0" d="M700 208H838C846 208 850 199 858 199H902a2.5 2.5 0 0 1 0 4H866v4H902a2.5 2.5 0 0 1 0 4H866v4H902a2.5 2.5 0 0 1 0 4H858C850 219 846 215 838 215H700Z"/>
+        <g fill="none" stroke-width="6" stroke-linecap="round"><path stroke="#D99A36" d="M874 196C868 206 870 216 876 224"/><path stroke="#F0C05A" d="M882 194C876 206 878 216 884 226"/><path stroke="#D99A36" d="M890 196C885 206 886 216 892 224"/></g>
+      </g>
+
+      <!-- Copa vista desde arriba -->
+      <circle cx="1138" cy="52" r="44" fill="#F3D9D0" opacity=".55"/><circle cx="1138" cy="52" r="34" fill="#6B1426"/><path fill="#8F2238" d="M1108 40A34 34 0 0 1 1150 20A40 40 0 0 0 1108 40Z"/>
+      <path fill="none" stroke="#FBF3E4" stroke-width="3.5" stroke-linecap="round" d="M1102 38A40 40 0 0 1 1122 16"/>
+    </g>
+
+    <text x="60" y="128" font-size="82" font-weight="800" letter-spacing="-3" fill="#F5F5F7">Gastro<tspan fill="#F0705A">Link</tspan></text>
+    <text x="63" y="190" font-size="34" fill="#A1A1A6">Pedidos y mesas de restaurante,</text>
+    <text x="63" y="236" font-size="34" fill="#A1A1A6">por API REST</text>
   </g>
-  <circle cx="848" cy="150" r="16" fill="#FF453A"/>
 </svg>
